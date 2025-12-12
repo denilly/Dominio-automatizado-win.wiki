@@ -77,12 +77,14 @@
 <li><strong>Instale o Python</strong> (versão 3.8 ou superior) e crie um ambiente virtual.</li>
 <li><strong>Recomendação:</strong> Utilize a IDE <strong>PyCharm</strong> (Community ou Professional) para criar e gerenciar o projeto Python. Ela facilita a organização dos arquivos e a execução de comandos.</li>
 <li>Crie um arquivo <code>DominioAutomatizado.py</code> simples que execute o PowerShell com o script principal. Exemplo de conteúdo do <code>DominioAutomatizado.py</code>:
-   <pre><code>import subprocess
+   
+```python
+import subprocess
 import os
 import sys
 
 def main():
-    script_name = "DominioAutomatizado.ps1"
+    script_name = "DominioAutomatizadoCOC.ps1"
 
     # Caminho correto mesmo após empacotar em EXE
     base_dir = sys._MEIPASS if getattr(sys, "frozen", False) else os.path.dirname(os.path.abspath(__file__))
@@ -95,7 +97,8 @@ def main():
 
 if __name__ == "__main__":
     main()
-   </code></pre>
+
+```
 </li>
 <li><strong>Organize os arquivos no mesmo diretório do projeto PyCharm:</strong>
    <ul>
