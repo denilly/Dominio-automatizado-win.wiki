@@ -166,3 +166,83 @@ if __name__ == "__main__":
 </ul>
 </body>
 </html>
+
+Aqui vão **exemplos práticos de mapeamento de OUs** para o script `DominioAutomatizado.ps1`. Essa seção refere-se à parte de configuração do script onde você pode definir as Unidades Organizacionais (OUs) e os grupos de segurança associados para cada tipo de computador (Cliente ou Servidor).
+
+### Estrutura básica do mapeamento
+
+O script usa três dicionários ordenados:
+- `$clienteMap` → para computadores do tipo **Cliente** (estações de trabalho).
+- `$servidorMap` → para computadores do tipo **Servidor**.
+- `$OUMap` → agrupa os dois mapas acima (não precisa editar diretamente).
+
+Cada entrada contém:
+- **Chave**: Nome amigável que aparecerá na combobox da GUI (ex: "DIR/FINANCEIRO").
+- **Valor**: Um hashtable com:
+  - `"DN"` → Distinguished Name completo da OU de destino.
+  - `"Grupo"` → CN (Common Name) do grupo de segurança ao qual o computador será adicionado.
+
+### Exemplos reais de mapeamento
+
+```powershell
+# ----------------
+# Tipo: Cliente
+# ----------------
+$clienteMap.Add("DIR/FINANCEIRO", @{
+    "DN"    = "OU=Financeiro,OU=Diretoria,OU=Usuarios,OU=Empresa,DC=contoso,DC=com"
+    "Grupo" = "GRP-Workstations-Financeiro"
+})
+
+$clienteMap.Add("DIR/RH", @{
+    "DN"    = "OU=RH,OU=Diretoria,OU=Usuarios,OU=Empresa,DC=contoso,DC=com"
+    "Grupo" = "GRP-Workstations-RH"
+})
+
+$clienteMap.Add("OPE/PRODUCAO", @{
+    "DN"    = "OU=Producao,OU=Operacional,OU=Usuarios,OU=Empresa,DC=contoso,DC=com"
+    "Grupo" = "GRP-Workstations-Producao"
+})
+
+$clienteMap.Add("OPE/LOGISTICA", @{
+    "DN"    = "OU=Logistica,OU=Operacional,OU=Usuarios,OU=Empresa,DC=contoso,DC=com"
+    "Grupo" = "GRP-Workstations-Logistica"
+})
+
+$clienteMap.Add("SUPORTE/TI", @{
+    "DN"    = "OU=TI,OU=Suporte,OU=Usuarios,OU=Empresa,DC=contoso,DC=com"
+    "Grupo" = "GRP-Workstations-TI"
+})
+
+# ----------------
+# Tipo: Servidor
+# ----------------
+$servidorMap.Add("SRV-PROD-WIN", @{
+    "DN"    = "OU=Windows,OU=Producao,OU=Servidores,OU=TI,OU=Empresa,DC=contoso,DC=com"
+    "Grupo" = "GRP-Servidores-Producao-Win"
+})
+
+$servidorMap.Add("SRV-HML-WIN", @{
+    "DN"    = "OU=Windows,OU=Homologacao,OU=Servidores,OU=TI,OU=Empresa,DC=contoso,DC=com"
+    "Grupo" = "GRP-Servidores-Homolog-Win"
+})
+
+$servidorMap.Add("SRV-PROD-LINUX", @{
+    "DN"    = "OU=Linux,OU=Producao,OU=Servidores,OU=TI,OU=Empresa,DC=contoso,DC=com"
+    "Grupo" = "GRP-Servidores-Producao-Linux"
+})
+
+$servidorMap.Add("SRV-DB", @{
+    "DN"    = "OU=Banco de Dados,OU=Producao,OU=Servidores,OU=TI,OU=Empresa,DC=contoso,DC=com"
+    "Grupo" = "GRP-Servidores-DB"
+})
+```
+
+### Dicas para personalizar
+
+1. **Hierarquia de OUs**: Ajuste o caminho completo (`DN`) conforme a estrutura real do seu Active Directory.
+2. **Nome amigável**: Use algo intuitivo para o usuário final (ex: "DIR/FINANCEIRO" ou "Produção - Windows").
+3. **Grupos de segurança**: Recomenda-se criar grupos específicos para delegação de GPOs (ex: aplicar políticas diferentes por departamento).
+4. **Ordem**: Como é um `OrderedDictionary`, a ordem de adição será mantida na combobox da GUI.
+5. **Comentários**: Você pode deixar linhas comentadas como exemplo (com `<# ... #>`) para facilitar futuras adições.
+
+Com esses exemplos, você pode adaptar rapidamente ao seu ambiente. Basta substituir os valores no bloco de configuração do script marcado com `<--`.
