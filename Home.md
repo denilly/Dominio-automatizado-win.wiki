@@ -1,5 +1,3 @@
-# Wiki - Documentação Detalhada
-
 <html>
 <body>
 <h1>✅ Documentação do Script DominioAutomatizado.ps1 - MS Windows</h1>
@@ -79,7 +77,6 @@
 <li><strong>Instale o Python</strong> (versão 3.8 ou superior) e crie um ambiente virtual.</li>
 <li><strong>Recomendação:</strong> Utilize a IDE <strong>PyCharm</strong> (Community ou Professional) para criar e gerenciar o projeto Python. Ela facilita a organização dos arquivos e a execução de comandos.</li>
 <li>Crie um arquivo <code>DominioAutomatizado.py</code> simples que execute o PowerShell com o script principal. Exemplo de conteúdo do <code>DominioAutomatizado.py</code>:
-
    <pre><code>import subprocess
 import os
 import sys
@@ -99,32 +96,29 @@ def main():
 if __name__ == "__main__":
     main()
    </code></pre>
-
 </li>
 <li><strong>Organize os arquivos no mesmo diretório do projeto PyCharm:</strong>
    <ul>
    <li><code>DominioAutomatizado.ps1</code> (o script principal)</li>
-   <li><code>script.py</code> (o wrapper acima)</li>
+   <li><code>DominioAutomatizado.py</code> (o wrapper acima)</li>
    <li><code>icone.ico</code> (ícone personalizado para o EXE)</li>
    <li><code>version.txt</code> (arquivo opcional com informações de versão para o executável)</li>
    </ul>
 </li>
-<li>Instale o auto-py-to-exe:
-   <pre><code>pip install auto-py-to-exe
-   </code></pre>
+<li>Instale o <strong>auto-py-to-exe</strong>:
+   <pre><code>pip install auto-py-to-exe</code></pre>
 </li>
-<li>Execute o auto-py-to-exe:
-   <pre><code>auto-py-to-exe
-   </code></pre>
+<li>Execute o <strong>auto-py-to-exe</strong>:
+   <pre><code>auto-py-to-exe</code></pre>
    <ul>
-   <li>Selecione o arquivo <code>script.py</code>.</li>
+   <li>Selecione o arquivo <code>DominioAutomatizado.py</code>.</li>
    <li>Configurações recomendadas:
       <ul>
       <li>One File</li>
       <li>Window Based (hide the console)</li>
       <li>Ícone: selecione <code>icone.ico</code></li>
-      <li>Additional Files: adicione <code>DominioAutomatizado.ps1</code> (destino: .)</li>
-      <li>Advanced: --uac-admin para solicitar privilégios</li>
+      <li>Additional Files: adicione <code>DominioAutomatizado.ps1</code></li>
+      <li>Advanced: <strong>--uac-admin</strong> para solicitar privilégios</li>
       </ul>
    </li>
    <li>Clique em "Convert .py to .exe".</li>
@@ -132,7 +126,7 @@ if __name__ == "__main__":
 </li>
 </ol>
 <p>Alternativamente, use PyInstaller via linha de comando (exemplo):
-<pre><code>pyinstaller --noconfirm --onefile --windowed --icon "icone.ico" --version-file "version.txt" --uac-admin --add-data "DominioAutomatizado.ps1;." "script.py"
+<pre><code>pyinstaller --noconfirm --onefile --windowed --icon "icone.ico" --version-file "version.txt" --uac-admin --add-data "DominioAutomatizado.ps1;." "DominioAutomatizado.py"
 </code></pre>
 <p><strong>Explicação das flags principais:</strong></p>
 <ul>
@@ -148,8 +142,24 @@ if __name__ == "__main__":
 <h2><strong>5. Estrutura e configurações</strong></h2>
 <ul>
 <li>
-<p>Variáveis principais configuráveis no início do script: mapeamento de OUs e grupos (<code>$OUMap</code>).</p>
+<p><strong>Variáveis principais configuráveis no início do script:</strong></p>
+<ul>
+<li><code>$ScriptVersion</code> – Versão do script.</li>
+<li><code>$ScriptRevision</code> – Data de revisão.</li>
+<li><code>$LicencaGPL</code> – Licença utilizada.</li>
+<li><code>$TextForm</code> e <code>$TextFormTitle</code> – Títulos do formulário GUI.</li>
+<li><code>$logoBase64</code> – Imagem do logo em formato Base64.</li>
+<li><code>$iconBase64</code> – Ícone da janela em formato Base64.</li>
+<li><code>$domainFQDN</code> – Domínio padrão (FQDN) para conexão e busca LDAP.</li>
+<li><code>$domainTxtBoxEnable</code> – Habilita/desabilita o campo de domínio no formulário (0 = desabilitado, 1 = habilitado).</li>
+<li><code>$tipoCBoxEnable</code> – Habilita/desabilita o campo de tipo de equipamento no formulário.</li>
+<li><code>$OUMap</code>, <code>$clienteMap</code> e <code>$servidorMap</code> – Mapeamento de OUs e grupos de segurança para cada tipo de computador (Cliente/Servidor).</li>
+</ul>
+<p><strong>Observação sobre $logoBase64 e $iconBase64:</strong> Podem ser geradas imagens personalizadas, logos ou marcas da empresa para uso nessas variáveis através da ferramenta online <a href="https://base64.guru/converter/encode/image" target="_blank">https://base64.guru/converter/encode/image</a>. Basta fazer upload da imagem desejada (recomendado PNG ou ICO para ícones) e copiar o código Base64 gerado para colar diretamente nas variáveis.</p>
 </li>
 <li>
-<p>Funções principais: detecção de DC, ingresso, movimentação e adição ao grupo.</p>
+<p><strong>Funções principais:</strong> detecção de DC, ingresso no domínio, movimentação do objeto para a OU e adição ao grupo de segurança relacionado.</p>
 </li>
+</ul>
+</body>
+</html>
