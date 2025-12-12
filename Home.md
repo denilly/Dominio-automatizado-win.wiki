@@ -240,7 +240,7 @@ $servidorMap.Add("SRV-DB", @{
 ### Dicas para personalizar
 
 1. **Hierarquia de OUs**: Ajuste o caminho completo (`DN`) conforme a estrutura real do seu Active Directory.
-2. **Nome amigável**: Use algo intuitivo para o usuário final (ex: "DIR/FINANCEIRO" ou "Produção - Windows").
+2. **Nome amigável**: Use algo intuitivo para o time de Suporte de TI (ex: "DIR/FINANCEIRO" ou "Produção - Windows").
 3. **Grupos de segurança**: Recomenda-se criar grupos específicos para delegação de GPOs (ex: aplicar políticas diferentes por departamento).
 4. **Ordem**: Como é um `OrderedDictionary`, a ordem de adição será mantida na combobox da GUI.
 5. **Comentários**: Você pode deixar linhas comentadas como exemplo (com `<# ... #>`) para facilitar futuras adições.
