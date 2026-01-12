@@ -217,7 +217,7 @@ Cada entrada contém:
 <p>
 O script realiza também a <strong>sincronização automática de grupos</strong>,
 removendo o computador de grupos antigos gerenciados pelo script antes de adicioná-lo
-ao grupo correspondente à OU selecionada, evitando permissões inconsistentes.
+ao grupo correspondente à OU selecionada, evitando permissões inconsistentes o que reforça a importância do mapeamento correto das OU's e grupos no dicionário deste script.
 </p>
 
 ```powershell
