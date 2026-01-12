@@ -1,7 +1,13 @@
 <html>
 <body>
-<h1>✅ Documentação do Script DominioAutomatizado.ps1 - MS Windows</h1>
-<p>Este script é uma solução robusta para automação de ingresso no domínio Active Directory, movimentação de objetos e adição a grupos, com foco em segurança, interface gráfica e flexibilidade.</p>
+<h1>📖 Documentação do Script DominioAutomatizado.ps1 - MS Windows</h1>
+<p>
+Este script é uma solução robusta para automação de ingresso, reaplicação e padronização de computadores
+no domínio Active Directory, oferecendo um <strong>assistente gráfico em múltiplas etapas (Wizard)</strong>,
+com validações avançadas, gerenciamento inteligente de OUs e grupos, definição de hostname e
+padronização da descrição do equipamento no AD e localmente no Windows.
+</p>
+
 <h2><strong>1. Funcionalidades principais</strong></h2>
 <h3>✅ Ingresso e gerenciamento no domínio</h3>
 <ul>
@@ -24,33 +30,30 @@
 <p>Opção de reinício automático após conclusão.</p>
 </li>
 </ul>
-<h3>✅ Segurança e tratamento de erros</h3>
+<h3>🧭 Wizard gráfico e padronização</h3>
 <ul>
-<li>
-<p>Utiliza credenciais seguras e teste de conectividade LDAPS.</p>
-</li>
-<li>
-<p>Tratamento de erros comuns (ex.: computador já no grupo).</p>
-</li>
-<li>
-<p>Logs em tempo real na interface gráfica.</p>
-</li>
+<li><p>Assistente gráfico dividido em etapas (Boas-vindas, Hostname e Domínio).</p></li>
+<li><p>Validação completa do hostname conforme padrão NetBIOS.</p></li>
+<li><p>Alteração opcional do nome do computador antes do ingresso no domínio.</p></li>
+<li><p>Definição obrigatória da descrição do equipamento.</p></li>
+<li><p>Aplicação automática da descrição no Active Directory e localmente no Windows.</p></li>
+</ul>
+<h3>🔐 Segurança, permissões e tratamento de erros</h3>
+<ul>
+<li><p>Verificação automática se o script está sendo executado como <strong>Administrador</strong>.</p></li>
+<li><p>Bloqueio imediato da execução sem privilégios elevados.</p></li>
+<li><p>Solicitação segura de credenciais apenas quando necessário.</p></li>
+<li><p>Tratamento de erros comuns (computador já ingressado, grupo existente, permissões insuficientes).</p></li>
+<li><p>Logs detalhados e coloridos em tempo real na interface gráfica.</p></li>
 </ul>
 <hr>
 <h2><strong>2. Pré-requisitos</strong></h2>
 <ul>
-<li>
-<p>PowerShell 5.1 ou superior (incluindo PowerShell 7+).</p>
-</li>
-<li>
-<p>Permissões de administrador de domínio para ingresso e movimentação.</p>
-</li>
-<li>
-<p>Acesso à rede do domínio e DNS configurado corretamente.</p>
-</li>
-<li>
-<p>Para geração de .EXE: Python 3.8+ e ferramentas como auto-py-to-exe ou PyInstaller.</p>
-</li>
+<li><p>PowerShell 5.1 ou superior (incluindo PowerShell 7+).</p></li>
+<li><p><strong>Execução obrigatória como Administrador local.</strong></p></li>
+<li><p>Credenciais de domínio com permissão para ingresso, movimentação de OU e alteração de grupos.</p></li>
+<li><p>Acesso à rede do domínio e DNS configurado corretamente.</p></li>
+<li><p>Para geração de .EXE: Python 3.8+ e ferramentas como auto-py-to-exe ou PyInstaller.</p></li>
 </ul>
 <hr>
 <h2><strong>3. Modos de operação</strong></h2>
@@ -70,7 +73,35 @@
 </li>
 </ul>
 <hr>
-<h2><strong>4. Geração de executável (.EXE) – Recomendado para distribuição</strong></h2>
+<h2><strong>4. Fluxo de execução do Wizard</strong></h2>
+
+<ol>
+<li><strong>Boas-vindas</strong>
+  <ul>
+    <li>Apresentação das funcionalidades do script.</li>
+    <li>Orientação ao operador sobre as etapas seguintes.</li>
+  </ul>
+</li>
+
+<li><strong>Hostname</strong>
+  <ul>
+    <li>Opção de manter ou alterar o nome do computador.</li>
+    <li>Validação completa do hostname (NetBIOS).</li>
+    <li>Se já estiver no domínio, solicitação de credenciais apropriadas.</li>
+  </ul>
+</li>
+<li><strong>Domínio</strong>
+  <ul>
+    <li>Seleção do tipo de equipamento (Cliente ou Servidor).</li>
+    <li>Seleção da OU de destino.</li>
+    <li>Definição obrigatória da descrição do equipamento.</li>
+    <li>Ingresso ou reaplicação no domínio.</li>
+    <li>Movimentação para OU e sincronização de grupos.</li>
+  </ul>
+</li>
+</ol>
+<hr>
+<h2><strong>5. Geração de executável (.EXE) – Recomendado para distribuição</strong></h2>
 <p>Para facilitar a execução em máquinas de usuários finais, converta o script em um arquivo executável (.EXE) utilizando <strong>auto-py-to-exe</strong> (interface gráfica para PyInstaller) ou PyInstaller diretamente.</p>
 <h3>Passos recomendados:</h3>
 <ol>
@@ -142,7 +173,7 @@ if __name__ == "__main__":
 </ul>
 <p>O executável final será gerado na pasta <code>dist/</code>.</p>
 <hr>
-<h2><strong>5. Estrutura e configurações</strong></h2>
+<h2><strong>6. Estrutura e configurações</strong></h2>
 <ul>
 <li>
 <p><strong>Variáveis principais configuráveis no início do script:</strong></p>
@@ -161,7 +192,7 @@ if __name__ == "__main__":
 <p><strong>Observação sobre $logoBase64 e $iconBase64:</strong> Podem ser geradas imagens personalizadas, logos ou marcas da empresa para uso nessas variáveis através da ferramenta online <a href="https://base64.guru/converter/encode/image" target="_blank">https://base64.guru/converter/encode/image</a>. Basta fazer upload da imagem desejada (recomendado PNG ou ICO para ícones) e copiar o código Base64 gerado para colar diretamente nas variáveis.</p>
 </li>
 <li>
-<p><strong>Funções principais:</strong> detecção de DC, ingresso no domínio, movimentação do objeto para a OU e adição ao grupo de segurança relacionado.</p>
+<p><strong>Funções principais:</strong> validação do nome do computador, detecção de DC, ingresso no domínio, movimentação do objeto para a OU, adição ao grupo de segurança relacionado, renomear e reiniciar a máquina, dentre outros.</p>
 </li>
 </ul>
 </body>
@@ -183,6 +214,11 @@ Cada entrada contém:
   - `"Grupo"` → CN (Common Name) do grupo de segurança ao qual o computador será adicionado.
 
 ### Exemplos reais de mapeamento
+<p>
+O script realiza também a <strong>sincronização automática de grupos</strong>,
+removendo o computador de grupos antigos gerenciados pelo script antes de adicioná-lo
+ao grupo correspondente à OU selecionada, evitando permissões inconsistentes.
+</p>
 
 ```powershell
 # ----------------
