@@ -24,7 +24,8 @@ padronização da descrição do equipamento no AD e localmente no Windows.
 <p>Detecta automaticamente Domain Controllers disponíveis via LDAPS.</p>
 </li>
 <li>
-<p>Interface gráfica (GUI) intuitiva para preenchimento de credenciais e seleção de OU.</p>
+<p>Interface gráfica (GUI) intuitiva para seleção de OU e parâmetros do computador, com
+<strong>autenticação segura via prompt nativo do Windows (Get-Credential)</strong>.</p>
 </li>
 <li>
 <p>Opção de reinício automático após conclusão.</p>
@@ -46,6 +47,17 @@ padronização da descrição do equipamento no AD e localmente no Windows.
 <li><p>Tratamento de erros comuns (computador já ingressado, grupo existente, permissões insuficientes).</p></li>
 <li><p>Logs detalhados e coloridos em tempo real na interface gráfica.</p></li>
 </ul>
+<h3>🔑 Modelo de autenticação e segurança</h3>
+<ul>
+<li><p>O script <strong>não utiliza campos de usuário ou senha na interface gráfica</strong>.</p></li>
+<li><p>A autenticação é realizada exclusivamente via
+<strong>Get-Credential</strong>, utilizando o prompt seguro nativo do Windows.</p></li>
+<li><p>As credenciais são armazenadas apenas em memória, no escopo do script,
+e descartadas automaticamente ao final da execução.</p></li>
+<li><p>Não há armazenamento de senhas em texto puro, arquivos ou logs.</p></li>
+<li><p>Esse modelo reduz riscos de exposição de credenciais e segue boas práticas
+de segurança corporativa.</p></li>
+</ul>
 <hr>
 <h2><strong>2. Pré-requisitos</strong></h2>
 <ul>
@@ -63,7 +75,11 @@ padronização da descrição do equipamento no AD e localmente no Windows.
 <p>Executa o script diretamente e abre a interface gráfica.</p>
 </li>
 <li>
-<p>Preenchimento de domínio, usuário, senha e seleção de tipo/OU.</p>
+<p>Preenchimento de domínio, tipo de equipamento, OU e descrição do equipamento.</p>
+</li>
+<li>
+<p>As credenciais de domínio são solicitadas de forma segura pelo Windows,
+<strong>sem campos de usuário e senha na interface gráfica</strong>.</p>
 </li>
 </ul>
 <h3>✅ Modo Executável (.EXE)</h3>
@@ -87,7 +103,8 @@ padronização da descrição do equipamento no AD e localmente no Windows.
   <ul>
     <li>Opção de manter ou alterar o nome do computador.</li>
     <li>Validação completa do hostname (NetBIOS).</li>
-    <li>Se já estiver no domínio, solicitação de credenciais apropriadas.</li>
+    <li>Se necessário (ex.: renomeação ou reaplicação no domínio),
+as credenciais são solicitadas via prompt seguro do Windows.</li>
   </ul>
 </li>
 <li><strong>Domínio</strong>
