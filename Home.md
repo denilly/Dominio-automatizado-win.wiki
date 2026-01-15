@@ -169,7 +169,13 @@ if __name__ == "__main__":
       <li>Window Based (hide the console)</li>
       <li>Ícone: selecione <code>icone.ico</code></li>
       <li>Additional Files: adicione <code>DominioAutomatizado.ps1</code></li>
-      <li>Advanced: <strong>--uac-admin</strong> para solicitar privilégios</li>
+      <li>
+          Advanced:
+          <ul style="margin:0; padding-left:20px;">
+              <li><strong>--uac-admin</strong> para solicitar privilégios</li>
+              <li><strong>--version-file</strong> para adicionar informações de versão</li>
+          </ul>
+      </li>
       </ul>
    </li>
    <li>Clique em "Convert .py to .exe".</li>
