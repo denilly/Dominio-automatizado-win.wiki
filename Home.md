@@ -30,6 +30,16 @@ padronização da descrição do equipamento no AD e localmente no Windows.
 <li>
 <p>Opção de reinício automático após conclusão.</p>
 </li>
+<li>
+<p>Suporte a <strong>LDAPS (porta 636)</strong> com fallback automático para
+<strong>LDAP seguro (porta 389 com signing)</strong>, garantindo funcionamento
+mesmo em máquinas recém-instaladas sem certificado de CA.</p>
+</li>
+<li>
+<p>Lógica aprimorada para movimentação de objetos de computador em OUs via LDAP,
+com maior tolerância a falhas transitórias.</p>
+</li>
+
 </ul>
 <h3>🧭 Wizard gráfico e padronização</h3>
 <ul>
@@ -46,6 +56,15 @@ padronização da descrição do equipamento no AD e localmente no Windows.
 <li><p>Solicitação segura de credenciais apenas quando necessário.</p></li>
 <li><p>Tratamento de erros comuns (computador já ingressado, grupo existente, permissões insuficientes).</p></li>
 <li><p>Logs detalhados e coloridos em tempo real na interface gráfica.</p></li>
+<li>
+<p>Garantia de limpeza das credenciais em memória ao final da execução,
+independentemente de sucesso, erro ou reinicialização, utilizando bloco
+<strong>finally</strong>.</p>
+</li>
+<li>
+<p>Controle aprimorado do fluxo de reinicialização para assegurar
+a execução completa das rotinas de finalização.</p>
+</li>
 </ul>
 <h3>🔑 Modelo de autenticação e segurança</h3>
 <ul>
@@ -57,6 +76,11 @@ e descartadas automaticamente ao final da execução.</p></li>
 <li><p>Não há armazenamento de senhas em texto puro, arquivos ou logs.</p></li>
 <li><p>Esse modelo reduz riscos de exposição de credenciais e segue boas práticas
 de segurança corporativa.</p></li>
+<li>
+<p>As credenciais solicitadas via <strong>Get-Credential</strong> são
+explicitamente descartadas da memória ao final do processo,
+reforçando a segurança contra vazamentos acidentais.</p>
+</li>
 </ul>
 <hr>
 <h2><strong>2. Pré-requisitos</strong></h2>
@@ -66,6 +90,9 @@ de segurança corporativa.</p></li>
 <li><p>Credenciais de domínio com permissão para ingresso, movimentação de OU e alteração de grupos.</p></li>
 <li><p>Acesso à rede do domínio e DNS configurado corretamente.</p></li>
 <li><p>Para geração de .EXE: Python 3.8+ e ferramentas como auto-py-to-exe ou PyInstaller.</p></li>
+<li>
+<p>Conectividade com Domain Controllers via LDAPS (636) ou LDAP com signing (389).</p>
+</li>
 </ul>
 <hr>
 <h2><strong>3. Modos de operação</strong></h2>
@@ -113,6 +140,7 @@ as credenciais são solicitadas via prompt seguro do Windows.</li>
     <li>Seleção da OU de destino.</li>
     <li>Definição obrigatória da descrição do equipamento.</li>
     <li>Ingresso ou reaplicação no domínio.</li>
+    <li>Detecção automática do melhor método de conexão LDAP (LDAPS prioritário).</li>
     <li>Movimentação para OU e sincronização de grupos.</li>
   </ul>
 </li>
@@ -211,11 +239,17 @@ if __name__ == "__main__":
 <li><code>$domainTxtBoxEnable</code> – Habilita/desabilita o campo de domínio no formulário (0 = desabilitado, 1 = habilitado).</li>
 <li><code>$tipoCBoxEnable</code> – Habilita/desabilita o campo de tipo de equipamento no formulário.</li>
 <li><code>$OUMap</code>, <code>$clienteMap</code> e <code>$servidorMap</code> – Mapeamento de OUs e grupos de segurança para cada tipo de computador (Cliente/Servidor).</li>
+<li><code>$EnableFileLog</code> – Habilita ou desabilita a geração de log em arquivo.</li>
+<li><code>$LogDirectory</code> – Diretório selecionável para armazenamento dos logs.</li>
 </ul>
 <p><strong>Observação sobre $logoBase64 e $iconBase64:</strong> Podem ser geradas imagens personalizadas, logos ou marcas da empresa para uso nessas variáveis através da ferramenta online <a href="https://base64.guru/converter/encode/image" target="_blank">https://base64.guru/converter/encode/image</a>. Basta fazer upload da imagem desejada (recomendado PNG ou ICO para ícones) e copiar o código Base64 gerado para colar diretamente nas variáveis.</p>
 </li>
 <li>
-<p><strong>Funções principais:</strong> validação do nome do computador, detecção de DC, ingresso no domínio, movimentação do objeto para a OU, adição ao grupo de segurança relacionado, renomear e reiniciar a máquina, dentre outros.</p>
+<p><strong>Funções principais:</strong> validação do nome do computador,
+detecção de DC e método LDAP (LDAPS / LDAP signing), ingresso no domínio,
+movimentação resiliente do objeto para a OU, sincronização de grupos,
+geração opcional de log em arquivo, renomeação, reinício controlado
+e limpeza segura de credenciais em memória.</p>
 </li>
 </ul>
 </body>
@@ -305,3 +339,28 @@ $servidorMap.Add("SRV-DB", @{
 5. **Comentários**: Você pode deixar linhas comentadas como exemplo (com `<# ... #>`) para facilitar futuras adições.
 
 Com esses exemplos, você pode adaptar rapidamente ao seu ambiente. Basta substituir os valores no bloco de configuração do script marcado com `<--`.
+
+<hr>
+<h2><strong>7. Controle de logs (v2.1)</strong></h2>
+
+<p>
+A partir da versão 2.1, o script permite a geração opcional de logs em arquivo,
+além da exibição em tempo real na interface gráfica.
+</p>
+
+<ul>
+<li>O operador pode optar por gerar ou não o log persistente.</li>
+<li>É possível selecionar o diretório de destino do arquivo.</li>
+<li>O log inclui todas as etapas críticas do processo.</li>
+<li>Ideal para auditoria, troubleshooting e ambientes corporativos.</li>
+</ul>
+
+<hr>
+<h2><strong>8. Confiabilidade e boas práticas (v2.1)</strong></h2>
+
+<ul>
+<li>Uso de <strong>finally</strong> para garantir liberação de recursos sensíveis.</li>
+<li>Fluxo de execução protegido contra interrupções por reinício.</li>
+<li>Maior robustez em ambientes com DCs heterogêneos.</li>
+<li>Compatível com ambientes recém-instalados ou sem CA corporativa.</li>
+</ul>
