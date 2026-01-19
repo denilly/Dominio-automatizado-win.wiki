@@ -257,7 +257,7 @@ e limpeza segura de credenciais em memória.</p>
 
 Aqui vão **exemplos práticos de mapeamento de OUs** para o script `DominioAutomatizado.ps1`. Essa seção refere-se à parte de configuração do script onde você pode definir as Unidades Organizacionais (OUs) e os grupos de segurança associados para cada tipo de computador (Cliente ou Servidor).
 
-### Estrutura básica do mapeamento
+### Estrutura básica do mapeamento de OUs e grupos do AD
 
 O script usa três dicionários ordenados:
 - `$clienteMap` → para computadores do tipo **Cliente** (estações de trabalho).
