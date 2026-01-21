@@ -49,6 +49,58 @@ com maior tolerância a falhas transitórias.</p>
 <li><p>Definição obrigatória da descrição do equipamento.</p></li>
 <li><p>Aplicação automática da descrição no Active Directory e localmente no Windows.</p></li>
 </ul>
+<h3>❓ Sistema de Ajuda Contextual (Help – botão “?”)</h3>
+
+<p>
+A partir da versão <strong>2.1</strong>, o script passa a contar com um
+<strong>sistema de ajuda contextual nativo do Windows</strong>,
+acessível através do botão <strong>“?”</strong> localizado na barra de título da janela.
+</p>
+
+<h4>Como utilizar</h4>
+<ol>
+<li>Clique no botão <strong>“?”</strong> na janela do assistente.</li>
+<li>O cursor será alterado para o modo de ajuda.</li>
+<li>Clique sobre qualquer campo do formulário para visualizar a descrição.</li>
+</ol>
+
+<h4>Tecnologia utilizada</h4>
+<ul>
+<li><strong>HelpProvider</strong> do Windows Forms (WinForms).</li>
+<li>Integração direta com cada controle da interface gráfica.</li>
+</ul>
+
+<h4>Limitações técnicas (comportamento esperado)</h4>
+<ul>
+<li>O HelpProvider aceita <strong>apenas texto em linha única</strong>.</li>
+<li>Quebras de linha (<code>\n</code> ou <code>`n</code>) são ignoradas.</li>
+<li>Apenas a primeira linha será exibida.</li>
+</ul>
+
+<h4>Padrão adotado no projeto</h4>
+<table border="1" cellpadding="6" cellspacing="0">
+<tr>
+<th>Tipo de informação</th>
+<th>Componente utilizado</th>
+</tr>
+<tr>
+<td>Descrição curta e objetiva</td>
+<td>HelpProvider (botão “?”)</td>
+</tr>
+<tr>
+<td>Exemplos e orientações adicionais</td>
+<td>ToolTip (balão)</td>
+</tr>
+<tr>
+<td>Mensagens longas ou alertas</td>
+<td>MessageBox</td>
+</tr>
+</table>
+
+<p>
+Esse modelo garante compatibilidade total com o Windows,
+clareza para o operador e padronização da experiência de uso.
+</p>
 <h3>🔐 Segurança, permissões e tratamento de erros</h3>
 <ul>
 <li><p>Verificação automática se o script está sendo executado como <strong>Administrador</strong>.</p></li>
